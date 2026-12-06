@@ -28,9 +28,19 @@ int push(Pilha *pilha, Acao acao) {
     return 1;
 }
 
+int pilha_vazia(const Pilha *pilha) {
+    return pilha->topo == NULL;
+}
+
+int peek(const Pilha *pilha, Acao *saida) {
+    if (pilha_vazia(pilha)) return 0;
+    *saida = pilha->topo->acao;
+    return 1;
+}
+
 int pop(Pilha *pilha, Acao *saida) {
     NoAcao *no = pilha->topo;
-    if (!no) return 0;
+    if (pilha_vazia(pilha)) return 0;
     if (saida) *saida = no->acao;
     pilha->topo = no->proximo;
     free(no);
@@ -38,7 +48,7 @@ int pop(Pilha *pilha, Acao *saida) {
 }
 
 void exibir_pilha(const Pilha *pilha) {
-    if (!pilha->topo) puts("Pilha vazia.");
+    if (pilha_vazia(pilha)) puts("Pilha vazia.");
     for (const NoAcao *no = pilha->topo; no; no = no->proximo)
         puts(no->acao.descricao);
 }
@@ -77,8 +87,12 @@ int enqueue(Fila *fila, Jogador jogador) {
     return 1;
 }
 
+int fila_vazia(const Fila *fila) {
+    return fila->inicio == NULL;
+}
+
 int front(const Fila *fila, Jogador *saida) {
-    if (!fila->inicio) return 0;
+    if (fila_vazia(fila)) return 0;
     *saida = fila->inicio->jogador;
     return 1;
 }
@@ -93,7 +107,7 @@ int dequeue(Fila *fila) {
 }
 
 void exibir_fila(const Fila *fila) {
-    if (!fila->inicio) puts("Fila vazia.");
+    if (fila_vazia(fila)) puts("Fila vazia.");
     for (const NoJogador *no = fila->inicio; no; no = no->proximo)
         puts(no->jogador.nome);
 }
@@ -212,7 +226,9 @@ void atender(Atendimento *estado) {
     dequeue(&estado->fila);
     puts("Fila atual:");
     exibir_fila(&estado->fila);
-    printf("Topo do historico: %s\n", estado->pilha.topo->acao.descricao);
+    Acao topo;
+    if (peek(&estado->pilha, &topo))
+        printf("Topo do historico: %s\n", topo.descricao);
 }
 
 int main(void) {
