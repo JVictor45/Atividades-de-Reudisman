@@ -1,0 +1,25 @@
+#ifndef MISSOES42_H
+#define MISSOES42_H
+
+#include <stddef.h>
+
+typedef struct {
+    int id;
+    char nome[64];
+    int prioridade;
+} Missao;
+
+typedef struct Lista Lista;
+
+/* Cria uma missão. */
+Missao criar_missao(int id, const char *nome, int prioridade);
+/* Exibe os dados de uma missão. */
+void exibir_missao(Missao missao);
+/* Cria uma lista vazia. Retorna NULL se faltar memória. */
+Lista *criar_lista(void);
+/* Libera a lista e seus nós. */
+void destruir_lista(Lista *lista);
+/* Insere no início. Retorna 1 em caso de sucesso. */
+int inserir_inicio(Lista *lista, Missao missao);
+
+#endif

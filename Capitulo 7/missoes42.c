@@ -1,0 +1,71 @@
+#include "missoes42.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct No {
+    Missao missao;
+    struct No *proximo;
+} No;
+
+struct Lista {
+    No *inicio;
+};
+
+static No *localizar(const Lista *lista, int id) {
+    No *no = lista->inicio;
+    while (no && no->missao.id != id) no = no->proximo;
+    return no;
+}
+
+static int missao_valida(Missao missao) {
+    return missao.id > 0 && missao.prioridade >= 0 && missao.nome[0] &&
+           memchr(missao.nome, 0, sizeof missao.nome) &&
+           !strpbrk(missao.nome, "\r\n");
+}
+
+static int inserir_em(Lista *lista, No **elo, Missao missao) {
+    if (!missao_valida(missao) || localizar(lista, missao.id)) return 0;
+    No *novo = malloc(sizeof *novo);
+    if (!novo) return 0;
+    novo->missao = missao;
+    novo->proximo = *elo;
+    *elo = novo;
+    return 1;
+}
+
+static void limpar_nos(Lista *lista) {
+    No *no = lista->inicio;
+    while (no) {
+        No *proximo = no->proximo;
+        free(no);
+        no = proximo;
+    }
+    lista->inicio = NULL;
+}
+
+Missao criar_missao(int id, const char *nome, int prioridade) {
+    Missao missao = { .id = id, .prioridade = prioridade };
+    if (nome) snprintf(missao.nome, sizeof missao.nome, "%s", nome);
+    return missao;
+}
+
+void exibir_missao(Missao missao) {
+    printf("ID %d | %s | prioridade %d\n", missao.id, missao.nome, missao.prioridade);
+}
+
+Lista *criar_lista(void) {
+    Lista *lista = malloc(sizeof *lista);
+    if (lista) lista->inicio = NULL;
+    return lista;
+}
+
+void destruir_lista(Lista *lista) {
+    if (!lista) return;
+    limpar_nos(lista);
+    free(lista);
+}
+
+int inserir_inicio(Lista *lista, Missao missao) {
+    return inserir_em(lista, &lista->inicio, missao);
+}

@@ -1,0 +1,45 @@
+#ifndef MISSOES47_H
+#define MISSOES47_H
+
+#include <stddef.h>
+
+typedef struct {
+    int id;
+    char nome[64];
+    int prioridade;
+} Missao;
+
+typedef struct Lista Lista;
+
+/* Cria uma missão. */
+Missao criar_missao(int id, const char *nome, int prioridade);
+/* Exibe os dados de uma missão. */
+void exibir_missao(Missao missao);
+/* Cria uma lista vazia. Retorna NULL se faltar memória. */
+Lista *criar_lista(void);
+/* Libera a lista e seus nós. */
+void destruir_lista(Lista *lista);
+/* Insere no início. Retorna 1 em caso de sucesso. */
+int inserir_inicio(Lista *lista, Missao missao);
+/* Percorre e exibe a lista sem modificá-la. */
+void exibir_lista(const Lista *lista);
+/* Insere no fim, preservando a ordem dos nós existentes. */
+int inserir_fim(Lista *lista, Missao missao);
+/* Copia a missão encontrada se resultado for fornecido. */
+int buscar(const Lista *lista, int id, Missao *resultado);
+/* Insere após o ID de referência. Retorna 0 se houver falha. */
+int inserir_apos(Lista *lista, int id, Missao missao);
+/* Insere antes da referência. Preserva a lista se o ID não existir. */
+int inserir_antes(Lista *lista, int id, Missao missao);
+/* Remove o primeiro nó e copia seus dados se solicitado. */
+int remover_inicio(Lista *lista, Missao *removida);
+/* Remove o último nó. Retorna 0 se a lista estiver vazia. */
+int remover_fim(Lista *lista, Missao *removida);
+/* Remove a primeira missão com o ID informado. */
+int remover_id(Lista *lista, int id, Missao *removida);
+/* Remove o sucessor da referência, quando houver. */
+int remover_apos(Lista *lista, int id, Missao *removida);
+/* Remove o antecessor da referência, quando houver. */
+int remover_antes(Lista *lista, int id, Missao *removida);
+
+#endif
